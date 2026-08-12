@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}
+Application Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h2 class="card-title">
+                {{ application.company_name }}
+            </h2>
+
+            <hr>
+
+            <p>
+                <strong>Role:</strong>
+                {{ application.role }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+
+                {% if application.location %}
+                    {{ application.location }}
+                {% else %}
+                    Not provided
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ application.get_status_display }}
+            </p>
+
+            <p>
+                <strong>Priority:</strong>
+                {{ application.get_priority_display }}
+            </p>
+
+            <p>
+                <strong>Application Date:</strong>
+                {{ application.application_date }}
+            </p>
+
+            <p>
+                <strong>Deadline:</strong>
+
+                {% if application.deadline %}
+                    {{ application.deadline }}
+                {% else %}
+                    No deadline
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Resume Version:</strong>
+
+                {% if application.resume_version %}
+                    {{ application.resume_version }}
+                {% else %}
+                    Not specified
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Notes:</strong>
+            </p>
+
+            <p>
+                {% if application.notes %}
+                    {{ application.notes }}
+                {% else %}
+                    No notes available.
+                {% endif %}
+            </p>
+
+            <a
+                href="{% url 'application_list' %}"
+                class="btn btn-secondary"
+            >
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

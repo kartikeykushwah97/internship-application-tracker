@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h6>Total Applications</h6>
+                <h2>{{ total }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h6>Applied</h6>
+                <h2>{{ applied }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h6>Online Assessment</h6>
+                <h2>{{ online_assessment }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h6>Interview</h6>
+                <h2>{{ interview }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h6>Offer</h6>
+                <h2>{{ offer }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h6>Rejected</h6>
+                <h2>{{ rejected }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h6>Accepted</h6>
+                <h2>{{ accepted }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h6>Declined</h6>
+                <h2>{{ declined }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="card shadow-sm mt-4">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+            Application Status Distribution
+        </h4>
+
+        <canvas id="statusChart"></canvas>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm mt-4">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+            Recent Applications
+        </h4>
+
+        {% if recent_applications %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Application Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in recent_applications %}
+
+                            <tr>
+
+                                <td>
+                                    {{ application.company_name }}
+                                </td>
+
+                                <td>
+                                    {{ application.role }}
+                                </td>
+
+                                <td>
+                                    {{ application.status }}
+                                </td>
+
+                                <td>
+                                    {{ application.application_date }}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p class="text-muted">
+                No applications yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+
+const canvas = document.getElementById("statusChart");
+
+new Chart(canvas, {
+
+    type: "pie",
+
+    data: {
+
+        labels: [
+            "Applied",
+            "Online Assessment",
+            "Interview",
+            "Offer",
+            "Rejected",
+            "Accepted",
+            "Declined"
+        ],
+
+        datasets: [{
+
+            label: "Applications",
+
+            data: [
+                {{ applied }},
+                {{ online_assessment }},
+                {{ interview }},
+                {{ offer }},
+                {{ rejected }},
+                {{ accepted }},
+                {{ declined }}
+            ],
+
+            backgroundColor: [
+                "#0d6efd",
+                "#6f42c1",
+                "#ffc107",
+                "#198754",
+                "#dc3545",
+                "#20c997",
+                "#6c757d"
+            ],
+
+            borderWidth: 2,
+
+            hoverOffset: 15
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: "bottom"
+
+            },
+
+            title: {
+
+                display: true,
+
+                text: "Application Status"
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+{% endblock scripts %}
+
+
+   
+
