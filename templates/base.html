@@ -71,12 +71,11 @@
 
                 {% if user.is_authenticated %}
 
-                    <li class="nav-item">
+                    <li class="nav-item d-flex align-items-center">
 
-                        <span class="navbar-text me-3">
+                        <span class="navbar-text me-4">
 
-                            Welcome,
-                            <strong>{{ user.username }}</strong>
+                            Welcome, <strong>{{ user.username }}</strong>
 
                         </span>
 
