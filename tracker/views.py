@@ -5,8 +5,9 @@ from django.shortcuts import (
                         )
 from django.db.models import Q
 from django.contrib.auth.decorators import login_required
-from tracker.models import Application, STATUS_CHOICES
+from tracker.models import Application, STATUS_CHOICES, PRIORITY_CHOICES
 from .forms import ApplicationForm
+from django.utils import timezone
 
 def home(request):
     
@@ -17,6 +18,7 @@ def application_list(request):
     
     query = request.GET.get("q", "").strip()
     status = request.GET.get("status", "").strip()
+    priority = request.GET.get("priority", "").strip()
  
     
     applications = Application.objects.filter(
@@ -35,12 +37,19 @@ def application_list(request):
             status=status
         )
         
+    if priority:
+        applications = applications.filter(
+            priority=priority
+        )
+        
     context = {
             
         "applications": applications,
         "query": query,
         "status": status,
+        "priority": priority,
         "status_choices": STATUS_CHOICES,
+        "priority_choices": PRIORITY_CHOICES,
             
         }
     return render(request, 'tracker/application_list.html', context)
@@ -157,6 +166,19 @@ def dashboard(request):
     applications = Application.objects.filter(
         user=request.user
     )
+    
+    upcoming_deadlines = applications.filter(deadline__isnull=False).exclude(status__in=["REJECTED", "ACCEPTED", "DECLINED"]).order_by("deadline")[:5]
+    
+    now = timezone.now()
+
+    upcoming_interviews = applications.filter(
+        interview_date__gte=now
+    ).order_by("interview_date")[:5]
+    
+    priority_applications = applications.filter(
+        priority="HIGH"
+    ).order_by("-created_at")[:5]
+    
     total = applications.count()
     applied = applications.filter(status="APPLIED").count()
     online_assessment = applications.filter(status="ONLINE ASSESSMENT").count()
@@ -197,6 +219,12 @@ def dashboard(request):
         "acceptance_rate": acceptance_rate,
         
         "recent_applications": recent_applications,
+        
+        "upcoming_deadlines": upcoming_deadlines,
+        
+        "upcoming_interviews": upcoming_interviews,
+        
+        "priority_applications": priority_applications,
     }
 
     return render(
